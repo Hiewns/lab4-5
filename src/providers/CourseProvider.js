@@ -15,6 +15,18 @@ export default function CourseProvider({ children }) {
         }
     }
 
+    const updateCourse = async (updatedCourse) => {
+        setCourses(currentCourses => currentCourses.map(course => (
+            String(course.id) === String(updatedCourse.id) ? updatedCourse : course
+        )))
+
+        try {
+            await axios.put(`http://localhost:9000/courses/${updatedCourse.id}`, updatedCourse)
+        } catch (err) {
+            console.warn('Failed to save course changes remotely', err)
+        }
+    }
+
     useEffect(() => {
         refreshCourses()
     }, [])
@@ -24,6 +36,7 @@ export default function CourseProvider({ children }) {
             value={{
                 courses,
                 refreshCourses,
+                updateCourse,
             }}>
             {children}
         </CourseContext.Provider>
