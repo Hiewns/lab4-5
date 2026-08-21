@@ -1,14 +1,16 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import CourseList from "./components/CourseList";
-import CourseDetail from "./components/CourseDetail";
+import Login from "./components/Login";
+import SyllabusList from "./components/SyllabusList";
+import SubjectDetail from "./components/SubjectDetail";
 
 function App() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/course" element={<CourseList />} />
-                <Route path="/detail/:id" element={<CourseDetail />} />
-                <Route path="/" element={<Navigate to="/course" replace />} />
+                <Route path="/login" element={<Login/>} />
+                <Route path="/syllabus" element={<SyllabusList/>} />
+                <Route path="/subject/:id" element={<SubjectDetail/>} />
+                <Route path="/" element={<Navigate to="/login" replace />} />
             </Routes>
         </BrowserRouter>
     )
